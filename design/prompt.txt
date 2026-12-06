@@ -1,0 +1,208 @@
+Act as a senior full-stack developer, frontend architect and UI/UX implementation specialist.
+Build a complete, production-quality responsive gym website named "IRON DISTRICT" using the attached Google Stitch design as the primary visual reference.
+Match the supplied design closely. Preserve its industrial visual identity, typography, colour palette, spacing and layout.
+TECH STACK:
+- React
+- TypeScript
+- Tailwind CSS
+- Lucide React
+- CSS animations
+- React state for interactive functionality
+- No paid APIs or unnecessary backend dependencies
+BRAND:
+Name: IRON DISTRICT
+Location: Dehradun, Uttarakhand, India
+Tagline: Built Different
+Currency: INR
+DESIGN SYSTEM:
+- Background: #0A0A0A
+- Secondary background: #151515
+- Accent: #C7F542
+- Primary text: #F5F5F5
+- Secondary text: #929292
+- Headings: Barlow Condensed or Anton
+- Body text: Inter
+IMPLEMENT THE FOLLOWING FEATURES:
+1. RESPONSIVE HEADER
+- Custom typography-based logo.
+- Sticky desktop navigation.
+- Mobile hamburger menu with animated open and close states.
+- Smooth section navigation.
+- Prominent Join Now CTA.
+- Active section highlighting.
+2. HERO
+Create a cinematic full-width gym hero with a dark image overlay.
+Headline:
+"YOUR ONLY LIMIT IS YOU."
+Add:
+- Explore Memberships CTA.
+- Book a Free Trial CTA.
+- Subtle text entrance animation.
+All CTAs must navigate to their relevant sections.
+3. GYM HIGHLIGHTS
+Create a responsive statistics section with subtle count-up animations when visible.
+Use fictional concept values:
+- 5,000+ sq. ft.
+- 50+ machines
+- 6 trainers
+- Open 7 days
+Label them as illustrative business specifications.
+4. TRAINING PROGRAMS
+Include:
+- Strength Training
+- Functional Fitness
+- Cardio & Endurance
+- Personal Training
+- HIIT
+- Yoga & Mobility
+Each program requires:
+- Image
+- Description
+- Suitable fitness level
+- Learn More button
+Clicking Learn More opens a functional program details modal.
+5. TRAINER PROFILES
+Create three fictional trainer profiles:
+- Arjun Rawat: Strength and Conditioning
+- Riya Sharma: Functional Fitness
+- Karan Bisht: Personal Training
+Include sample experience, specializations and profile images.
+Clearly label them as fictional portfolio profiles.
+6. MEMBERSHIP PLANS
+Implement three pricing plans:
+MONTHLY — ₹1,499
+- Complete gym access
+- Cardio and strength zones
+- Basic fitness guidance
+QUARTERLY — ₹3,999
+- All monthly benefits
+- Fitness assessment
+- Personalized workout guidance
+ANNUAL — ₹12,999
+- All quarterly benefits
+- Periodic fitness assessments
+- Priority trainer consultation
+Highlight the quarterly plan.
+Each plan must have a Select Plan button.
+When selected:
+- Scroll to the enquiry form.
+- Automatically populate the selected membership.
+- Display a clear confirmation of the selected plan.
+7. CLASS SCHEDULE
+Build an interactive weekly class timetable.
+Include sample classes:
+- HIIT
+- Strength Training
+- Yoga
+- Functional Fitness
+- Mobility
+Features:
+- Filter by day.
+- Filter by class type.
+- Display class time and trainer.
+- Responsive desktop timetable.
+- Mobile-friendly card list.
+- Empty-state message where relevant.
+Store schedule data in a separate editable data file.
+8. FACILITY GALLERY
+- Responsive image grid.
+- Click-to-expand lightbox.
+- Previous and next controls.
+- Keyboard support.
+- Escape key to close.
+9. FREE TRIAL AND MEMBERSHIP ENQUIRY FORM
+Create a functional form with:
+- Full name
+- Indian mobile number
+- Optional email
+- Fitness goal
+- Preferred visit date
+- Preferred time
+- Membership selection
+- Consent checkbox
+Fitness goal options:
+- Weight Loss
+- Muscle Building
+- General Fitness
+- Strength Training
+- Flexibility and Mobility
+Implement:
+- Required field validation.
+- Indian phone number validation.
+- Email validation when provided.
+- Prevent past-date selection.
+- Accessible error messages.
+- Loading and success states only when applicable.
+FORM SUBMISSION:
+For the demo, generate a WhatsApp-ready enquiry message containing the entered information.
+If a business WhatsApp number is configured, allow the visitor to continue to WhatsApp after reviewing the message.
+If no number is configured, show a demo confirmation and allow the user to copy the enquiry.
+Do not claim that an enquiry has been sent or a trial has been booked unless a real integration confirms it.
+10. BMI CALCULATOR
+Create an optional, compact fitness utility.
+Inputs:
+- Height in centimetres
+- Weight in kilograms
+Calculate BMI using:
+BMI = weight / (height in metres squared)
+Display the numerical result and general adult BMI category.
+Include input validation, reset functionality and a disclaimer that BMI is a limited screening measure, not an individual health diagnosis.
+Do not collect or transmit these inputs.
+11. FAQ
+Create an accessible accordion with at least six relevant questions and answers.
+12. CONTACT
+- Business address placeholder.
+- Opening hours.
+- Configurable map URL.
+- Phone and WhatsApp CTAs.
+- Social media links.
+13. FOOTER
+- Brand logo.
+- Quick links.
+- Opening hours.
+- Contact details.
+- Dynamic copyright year.
+- Portfolio concept disclaimer.
+ANIMATIONS:
+- Subtle scroll reveal.
+- Button hover transitions.
+- Animated mobile navigation.
+- Restrained count-up effects.
+- Respect prefers-reduced-motion.
+- No aggressive parallax or excessive motion.
+MOBILE RESPONSIVENESS:
+- Support 320px to 1920px.
+- No horizontal overflow.
+- Responsive pricing cards.
+- Touch-friendly form controls.
+- Legible mobile navigation.
+- Floating WhatsApp CTA must not obstruct content.
+ACCESSIBILITY AND SEO:
+- Semantic HTML.
+- Accessible modals.
+- Keyboard navigation.
+- Proper form labels.
+- Visible focus indicators.
+- Descriptive image alt text.
+- SEO title and meta description.
+- Open Graph metadata.
+PROJECT ORGANIZATION:
+Separate components, program data, membership data, schedules and business configuration.
+Central configuration must contain:
+- Business name
+- Address
+- Phone
+- WhatsApp number
+- Email
+- Opening hours
+- Map URL
+- Social links
+Use licensed images or replaceable local placeholders.
+Do not add:
+- Authentication
+- Online payment
+- Subscription billing
+- Unnecessary AI features
+- Fake backend functionality
+Provide a complete README with setup, build, configuration and deployment instructions.
+Test the project, resolve compilation errors and ensure every interactive element works correctly. You can hotlink images from the html

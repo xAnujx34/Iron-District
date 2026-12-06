@@ -1,0 +1,995 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IRON DISTRICT — Built Different | Dehradun</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="e2cfea7de3671ab0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian-black': '#0A0A0A',
+        'dark-charcoal': '#151515',
+        'electric-lime': '#C7F542',
+        'off-white': '#F5F5F5',
+        'muted-grey': '#929292',
+        'primary': '#C7F542',
+        'on-primary': '#0A0A0A',
+        'primary-hover': '#DAFF74',
+        'surface': '#0A0A0A',
+        'on-surface': '#F5F5F5',
+        'surface-container-low': '#0F0F0F',
+        'surface-container': '#151515',
+        'surface-container-high': '#1E1E1E',
+        'on-surface-variant': '#929292',
+        'outline': '#2C2C2C',
+        'outline-variant': '#1E1E1E',
+        'error': '#FF5449',
+        'on-error': '#0A0A0A',
+        'success': '#C7F542',
+        'on-success': '#0A0A0A',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '2px',
+        'md': '4px',
+        'lg': '6px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin-mobile': '20px',
+        'page-margin-desktop': '40px',
+      },
+      fontFamily: {
+        'display': ['"Barlow Condensed"', 'sans-serif'],
+        'headline': ['"Barlow Condensed"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['80px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['56px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['40px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['22px', { lineHeight: '26px', letterSpacing: '0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .industrial-grid-bg {
+      background-image: radial-gradient(rgba(245, 245, 245, 0.05) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. HEADER -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline">
+      <div class="max-w-[1280px] mx-auto px-page-margin-desktop h-20 flex items-center justify-between gap-8">
+        <a href="#home" class="flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary">
+          <div class="w-2 h-8 bg-primary" aria-hidden="true"></div>
+          <div class="flex flex-col">
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase tracking-tight text-on-surface leading-none">IRON DISTRICT</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant tracking-widest">BUILT DIFFERENT</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="flex items-center gap-8">
+          <a href="#home" data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface hover:text-primary transition-colors duration-state-change">Home</a>
+          <a href="#why-iron-district" data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-state-change">About</a>
+          <a href="#programs" data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-state-change">Programs</a>
+          <a href="#trainers" data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-state-change">Trainers</a>
+          <a href="#membership" data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-state-change">Membership</a>
+          <a href="#contact" data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant hover:text-primary transition-colors duration-state-change">Contact</a>
+        </nav>
+
+        <!-- COMPONENT: button-primary -->
+        <a href="#free-trial" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover px-6 py-3 rounded-sm font-label uppercase tracking-wider transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          <span data-design-text-token="label-lg" class="text-label-lg">Join Now</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. HERO SECTION -->
+      <section id="home" class="relative min-h-[680px] flex items-center border-b border-outline overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCcrPzTIaAjRDWL4sH09eeJBI3umrkvt1zyGKR08uUP9-_7wuo2VgKntjJfi7DcgPn4GxSaQeVtWCwwfEOTPXnRZGZ6TB696iOSSSvXHuEnPHrcVn1dX7gSsg2VdIO7o3Y4mia-xFzeVQfB0j-uAtg464t7LNcpVYLo_p1QIuwlPEdKH_Qezg2aV3aipdYLcDuue1bytnGTqFR4rwEYBMl_6fYlQaB9wHtbByjBGNH0UA" alt="IRON DISTRICT industrial strength training floor in Dehradun" class="absolute inset-0 w-full h-full object-cover object-center" data-stitch-original-src="fee5b29165f5119b===../../images/hero_gym.jpg">
+        <div class="absolute inset-0 bg-gradient-to-r from-surface via-surface/85 to-surface/25" aria-hidden="true"></div>
+        <div class="relative z-10 max-w-[1280px] w-full mx-auto px-page-margin-desktop py-section-lg">
+          <div class="max-w-2xl flex flex-col items-start gap-6">
+            <div class="inline-flex items-center gap-2 bg-surface-container border border-outline px-3 py-1.5 rounded-sm">
+              <span class="w-2 h-2 bg-primary rounded-none" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface tracking-widest">Dehradun, Uttarakhand • Built Different</span>
+            </div>
+
+            <h1 data-design-text-token="display-xl" class="font-headline text-display-xl uppercase text-on-surface text-balance">
+              YOUR ONLY LIMIT<br>IS <span class="text-primary">YOU.</span>
+            </h1>
+
+            <p data-design-text-token="body-lg" class="text-body-lg text-on-surface max-w-prose text-pretty">
+              Train harder. Grow stronger. Become more. A disciplined strength and conditioning space engineered for real progression.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <!-- COMPONENT: button-primary-lg -->
+              <a href="#membership" data-component-id="button-primary-lg" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 bg-primary text-on-primary hover:bg-primary-hover px-8 py-4 rounded-sm font-label uppercase tracking-wider transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg" class="text-label-lg">Explore Memberships</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#free-trial" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 bg-surface/80 border border-on-surface text-on-surface hover:border-primary hover:text-primary px-8 py-4 rounded-sm font-label uppercase tracking-wider transition-colors duration-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                <span data-design-text-token="label-lg" class="text-label-lg">Book a Free Trial</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. GYM HIGHLIGHTS -->
+      <section aria-label="Facility Highlights" class="bg-surface-container border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-page-margin-desktop py-8">
+          <div class="grid grid-cols-4 divide-x divide-outline">
+            <div class="pr-6 flex flex-col gap-1">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">5,000+ SQ. FT.</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">Training Space</span>
+            </div>
+            <div class="px-6 flex flex-col gap-1">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">50+</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Training Machines</span>
+            </div>
+            <div class="px-6 flex flex-col gap-1">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">6</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Expert Trainers</span>
+            </div>
+            <div class="pl-6 flex flex-col gap-1">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">7 DAYS A WEEK</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">6:00 AM – 10:00 PM</span>
+            </div>
+          </div>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant mt-4 pt-4 border-t border-outline-variant">
+            * Fictional concept specifications for portfolio demonstration.
+          </p>
+        </div>
+      </section>
+
+      <!-- 4. TRAINING PROGRAMS -->
+      <section id="programs" class="py-section-lg border-b border-outline industrial-grid-bg">
+        <div class="max-w-[1280px] mx-auto px-page-margin-desktop flex flex-col gap-12">
+          <header class="flex items-end justify-between gap-8 border-b border-outline pb-6">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary tracking-widest">Disciplines</span>
+              <h2 data-design-text-token="display-lg" class="font-headline text-display-lg uppercase text-on-surface">TRAINING PROGRAMS</h2>
+            </div>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant max-w-md text-pretty">
+              Six structured training tracks built around measurable strength, metabolic conditioning, and long-term joint resilience.
+            </p>
+          </header>
+
+          <div class="grid grid-cols-3 gap-6 items-stretch">
+            <!-- Program 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-sm overflow-hidden flex flex-col h-full">
+              <div class="h-56 w-full overflow-hidden border-b border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAugBW5ouvjXOpDuLkjWjB8s9TjG6KcN-g5H7_RKV38LOM3qJQ_aoziNYBuBu4MmQTwwnlen2ra0MuS3ml7N3mOKuPBTzv--26R_ayWOFE1nVgVh7lzWgQY1Tp3WlWvT9k5JBFRgJE5z7__8keGNPI_XC_7NPy6YGGS2ubLVLU99QcEIrVXfcjVZJvCsoyQnjN-RJVvkeo9trybItOca0ClAZIBX3AJhA6oVrSmyvJy4K-tXyM" alt="Athlete lifting heavy barbell in power rack" class="w-full h-full object-cover" data-stitch-original-src="3aa7f18814af3c69===../../images/prog_strength.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-2 flex-1">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">Strength Training</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">Barbell fundamentals, progressive overload blocks, and calibrated plates for raw force production.</p>
+              </div>
+            </article>
+
+            <!-- Program 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-sm overflow-hidden flex flex-col h-full">
+              <div class="h-56 w-full overflow-hidden border-b border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBmWNPyiUMbPO7gej0d3a4BAG-I15Og7yrviDn5ZNtA0YyNI74YKz5NF42xckJVdT7jQZRUWo0P4ASdc7gvPjtgIhiUqhveFjzuxU7tNSGpI_tvw0VKB2vgmjHX9oOOFXfU5Z6nJIVIi3EKW5vwfmIAMK0o9zklGkgTk7xeOkD86ZFMIocV-1klt_A0vnR1_1yPw3Ed7gm6_AOSBxqSNEZzBqZH3jvYa9AExZK_Vk8LBdtPGwkeleyIcw" alt="Athlete pushing weighted sled on indoor turf" class="w-full h-full object-cover" data-stitch-original-src="76cad62295b6edf3===../../images/prog_functional.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-2 flex-1">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">Functional Fitness</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">Sled drives, kettlebell complexes, and multi-planar movement built for real-world athleticism.</p>
+              </div>
+            </article>
+
+            <!-- Program 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-sm overflow-hidden flex flex-col h-full">
+              <div class="h-56 w-full overflow-hidden border-b border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2FCVkzXdyJwyl5wcfAB514nBxOZltnjhedrr0WP8rxPq9RRT2Cq_kUDIysFlaKwqwruQig95DiCkwed0c3wjhu_DIARCwyKrHemUmtVcX_3la7x6v_lCPj5SgyoWTdUKXyt7_hUrVJcEb3dwLr9lgq9EKgcMxHaPcaiH6zDnNckmStEwuDiaFvDuB7MrsunV6rxbL5GO--qmLQZkNHKOIOBL3vyafB2z5UD6cWsrB09cjFkg" alt="Conditioning bay with rowers and air bikes" class="w-full h-full object-cover" data-stitch-original-src="795a886769b0db5e===../../images/prog_cardio.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-2 flex-1">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">Cardio &amp; Endurance</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">Zone-2 aerobic base building and threshold intervals on rowers, assault bikes, and curved treadmills.</p>
+              </div>
+            </article>
+
+            <!-- Program 4 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-sm overflow-hidden flex flex-col h-full">
+              <div class="h-56 w-full overflow-hidden border-b border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDflERe7IGSnvre4RtTaqxsWlvRfQS-lTbY_9Nwor3A4A7gysH0bdkKyrwmCzi2J4zhAq-w3-enHYrzferBThmrzm-PLioXMP6NummV8R_qS6JiDMfxIwuLau4mlPwKswAYo522icabnBb2Jt2jpXyM88K0_1b1bk9UV5ktUB-ZiJyZiZ9cQ9HSe50Cu95EKHL2bXvtEuxjUS31Jtroj3aeRMlgM-YgwK7B17FkNjSe7g" alt="Coach spotting athlete during dumbbell press" class="w-full h-full object-cover" data-stitch-original-src="db922506b854c7a3===../../images/prog_pt.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-2 flex-1">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">Personal Training</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">One-on-one coaching, biomechanics feedback, and custom periodization tailored to your schedule.</p>
+              </div>
+            </article>
+
+            <!-- Program 5 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-sm overflow-hidden flex flex-col h-full">
+              <div class="h-56 w-full overflow-hidden border-b border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGr_AxteCLN_MiZVrMJumQWRh05mUjhnbocmFIgjdcQ-MumnPwcjQblHM7Uua-JgBDbNheAANz92bWfU7B2hQEBlU3_8emOgzlfXyt8BCeL8puDRJZv6XcbYX3MmrW1o2C-PmFJaloCqVsLzy2LEdOzXt6aFOpbYNzyaaTREk_YgROATrG8RkFrdTNMQfVw9vKvV5RI7MJZ4tcbEfvvD1OZJHW2Nti23Nn_mg8ZBeqYng" alt="Athlete performing battle rope intervals" class="w-full h-full object-cover" data-stitch-original-src="c6425d32875a4d00===../../images/prog_hiit.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-2 flex-1">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">HIIT</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">High-output 45-minute conditioning circuits engineered to spike work capacity and burn fat.</p>
+              </div>
+            </article>
+
+            <!-- Program 6 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-sm overflow-hidden flex flex-col h-full">
+              <div class="h-56 w-full overflow-hidden border-b border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCI0GLlakWjD5tEdMXZQIW1GU3jy7qo6mpfkcjwe4zIXmkjLBBFu-6ZAK14TKDnXwxcfUOtbqPm4els64Ia7-Mri2bUFEVSAZkeohGYf0qkLgvJkbW6fJaaR3i1B9hMRQqUfkCfxJj2S5S1uTOw0EHUMWfygYe-HLJdtR5nW1h5HkS52rmkIsB8vy0-tMgA0mLGzzRdOgZYaGVFLjoAbdMqw8za2l-HLhhFlbdu7o4eb15p" alt="Athlete performing guided mobility work" class="w-full h-full object-cover" data-stitch-original-src="f2c5114b2e788e23===../../images/prog_yoga.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-2 flex-1">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">Yoga &amp; Mobility</h3>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">Joint decompression, end-range stability, and breathwork to keep heavy lifters moving pain-free.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. WHY IRON DISTRICT -->
+      <section id="why-iron-district" class="py-section-lg bg-surface-container-low border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-12 items-center">
+          <div class="col-span-5 relative border border-outline rounded-sm overflow-hidden">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAN9j5v6UzWFX1G6YUXMZNufIqB4Vd4-NzAbuBAAXqo2YAIYJMrZMDf5khi4zxFrRmI7O88GunosyI6Lfjt9GgYYeGPXq7pm75nBRSXfNWl4PHfoHzepuuT2852O20nXaAMhvnxtsD7gGQojVXjTfSgfbjaFSGF8Zz0ei3947zmOhFf1AGmJ-_f7-0OrCxc5yhuLfO55k5EGCUAYl5tCJ95aiBEcj5Lab79FYZ6byX2KQF_mA" alt="Calibrated steel barbells and plates at IRON DISTRICT" class="w-full h-[560px] object-cover" data-stitch-original-src="e4e33e19c27fdaf7===../../images/why_feature.jpg">
+            <div class="p-5 bg-surface-container border-t border-outline flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">Built For Serious Work</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary">Dehradun</span>
+            </div>
+          </div>
+
+          <div class="col-span-7 flex flex-col gap-8">
+            <div class="flex flex-col gap-3">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary tracking-widest">The Standard</span>
+              <h2 data-design-text-token="display-lg" class="font-headline text-display-lg uppercase text-on-surface">WHY IRON DISTRICT</h2>
+              <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                No gimmicks, no overcrowded machines, and no guesswork. Every square foot is planned for uninterrupted training.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-6">
+              <div class="bg-surface-container border border-outline p-5 rounded-sm flex flex-col gap-3">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">fitness_center</span>
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase text-on-surface">Modern equipment</h3>
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Competition racks, calibrated plates, and commercial biomechanics machines.</p>
+                </div>
+              </div>
+
+              <div class="bg-surface-container border border-outline p-5 rounded-sm flex flex-col gap-3">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">verified</span>
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase text-on-surface">Certified trainers</h3>
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Coaches credentialed in strength, conditioning, and injury-smart mechanics.</p>
+                </div>
+              </div>
+
+              <div class="bg-surface-container border border-outline p-5 rounded-sm flex flex-col gap-3">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">assignment</span>
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase text-on-surface">Personalized fitness support</h3>
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Baseline assessments and structured workout splits built for your goals.</p>
+                </div>
+              </div>
+
+              <div class="bg-surface-container border border-outline p-5 rounded-sm flex flex-col gap-3">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">grid_view</span>
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase text-on-surface">Dedicated training zones</h3>
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Distinct bays for heavy lifting, turf sleds, cardio, and mobility work.</p>
+                </div>
+              </div>
+
+              <div class="bg-surface-container border border-outline p-5 rounded-sm flex flex-col gap-3">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">cleaning_services</span>
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase text-on-surface">Clean workout environment</h3>
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Hourly floor sanitization, fresh air circulation, and spotless locker rooms.</p>
+                </div>
+              </div>
+
+              <div class="bg-surface-container border border-outline p-5 rounded-sm flex flex-col gap-3">
+                <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">payments</span>
+                <div class="flex flex-col gap-1">
+                  <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase text-on-surface">Flexible membership options</h3>
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Transparent monthly, quarterly, and annual plans with zero hidden fees.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. TRAINERS -->
+      <section id="trainers" class="py-section-lg border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-page-margin-desktop flex flex-col gap-12">
+          <header class="flex items-end justify-between gap-8 border-b border-outline pb-6">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary tracking-widest">Coaching Team • Sample Content</span>
+              <h2 data-design-text-token="display-lg" class="font-headline text-display-lg uppercase text-on-surface">MEET THE TRAINERS</h2>
+            </div>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant max-w-md text-pretty">
+              Fictional sample trainer profiles demonstrating coaching credentials and specialization layout.
+            </p>
+          </header>
+
+          <div class="grid grid-cols-3 gap-6 items-stretch">
+            <!-- Trainer 1 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-sm overflow-hidden flex flex-col h-full">
+              <div class="h-80 w-full overflow-hidden border-b border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAwIAgXYWRo2T-8MawUD8u2oOpZjiKuBcB58YutFOgc_-dHB5H5rsJrEZz1sjn5Nwwf-qNPN6-OJxowNvbrDNIqBh0qLxD1ljHGbqCKPSPa9q52izRDysGPlXhyPFyaFBycQNytpmvxzVZUVtejy98l5za3MzdlUSSdz4OVeuCRTA0_fhuu6D68fcfHTXueMlLW61p-3NR7McJimhx8ye0NY33ts7Ys7i3WdKN6bjbJSUSs" alt="Vikram Negi — Strength and Conditioning Coach" class="w-full h-full object-cover object-top" data-stitch-original-src="dd0b30f3b052d70d===../../images/trainer_1.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">Vikram Negi</h3>
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary">8+ Yrs Exp</span>
+                </div>
+                <p data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Strength &amp; Conditioning Specialist</p>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">Focuses on barbell mechanics, hypertrophy blocks, and athletic power development for lifters of all levels.</p>
+              </div>
+            </article>
+
+            <!-- Trainer 2 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-sm overflow-hidden flex flex-col h-full">
+              <div class="h-80 w-full overflow-hidden border-b border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZPKFH_RcLnV_dZaC23YzVZpISNpjFvaakTmFXNTr9KwNF_TziR46YmF67CCsT0HjTokmoksQ1uQZdxKk5MtitUrvXwYzarglRb3vudFVNFtjihT5qwhUfzwp-AsKUhhoNPbcKVPuOLlroXBMPZ82yu19jO7DevrLbpoBdcCSS90T9ijeftR8JVlrJ4A5-6myJ2QDr9dRqsi8VNnSU0Wyf7FfE4f4DZG8q3JlcPlvwelk" alt="Ananya Rawat — Functional Fitness and HIIT Coach" class="w-full h-full object-cover object-top" data-stitch-original-src="07346ec7b804da78===../../images/trainer_2.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">Ananya Rawat</h3>
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary">6+ Yrs Exp</span>
+                </div>
+                <p data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Functional Fitness &amp; HIIT Coach</p>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">Leads high-output turf conditioning, kettlebell flow, and sustainable fat-loss programming.</p>
+              </div>
+            </article>
+
+            <!-- Trainer 3 -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline rounded-sm overflow-hidden flex flex-col h-full">
+              <div class="h-80 w-full overflow-hidden border-b border-outline">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBr79Onw4l-ngxKtDpeDxJhEnvovswh9NWniGDOpcGjOkDd9DCXb5Pwb1HKslf-VyLSbttaA-xZfHlYAVHTzHDIQu4eBJxvqviiptnADIId9mhEY3bqS3LNU7Mwf60ZRqxdIQ71iS_JwqNObCWxx7UzZqBl23yEKaAhCtw8Nqc-GfA-gWNxTx4I7e9Q5nqx6LQxeUMZlXpOwfr4KDX-ebDdo8giYPO1BFXCebAbcixS1tY" alt="Kabir Bist — Mobility and Performance Coach" class="w-full h-full object-cover object-top" data-stitch-original-src="ae381576806cb5c4===../../images/trainer_3.jpg">
+              </div>
+              <div class="p-6 flex flex-col gap-3 flex-1">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">Kabir Bist</h3>
+                  <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary">7+ Yrs Exp</span>
+                </div>
+                <p data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Mobility &amp; Athletic Performance</p>
+                <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">Specializes in joint longevity, posture correction, and endurance prep for mountain athletes.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. MEMBERSHIP PLANS -->
+      <section id="membership" class="py-section-lg bg-surface-container-low border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-page-margin-desktop flex flex-col gap-12">
+          <header class="flex items-end justify-between gap-8 border-b border-outline pb-6">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary tracking-widest">Transparent Pricing</span>
+              <h2 data-design-text-token="display-lg" class="font-headline text-display-lg uppercase text-on-surface">MEMBERSHIP PLANS</h2>
+            </div>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant max-w-md text-pretty">
+              Straightforward memberships with full floor access. Choose the commitment block that fits your training horizon.
+            </p>
+          </header>
+
+          <div class="grid grid-cols-3 gap-6 items-stretch">
+            <!-- Monthly -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-sm p-8 flex flex-col justify-between gap-8 h-full">
+              <div class="flex flex-col gap-6">
+                <header class="border-b border-outline pb-4">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">Monthly</h3>
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Flexible month-to-month access</p>
+                </header>
+                <div class="flex items-baseline gap-2">
+                  <span data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface tabular-nums">₹1,499</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-on-surface-variant">/ month</span>
+                </div>
+                <ul class="flex flex-col gap-3">
+                  <li class="flex items-center gap-3 text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check</span>
+                    <span data-design-text-token="body-md">Gym access</span>
+                  </li>
+                  <li class="flex items-center gap-3 text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check</span>
+                    <span data-design-text-token="body-md">Cardio and strength zones</span>
+                  </li>
+                  <li class="flex items-center gap-3 text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check</span>
+                    <span data-design-text-token="body-md">Basic fitness guidance</span>
+                  </li>
+                </ul>
+              </div>
+              <footer>
+                <a href="#free-trial" class="w-full inline-flex items-center justify-center bg-transparent border border-on-surface text-on-surface hover:border-primary hover:text-primary py-3.5 px-6 rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Select Monthly</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Quarterly (Recommended) -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border-2 border-primary rounded-sm p-8 flex flex-col justify-between gap-8 h-full">
+              <div class="flex flex-col gap-6">
+                <header class="flex items-start justify-between gap-4 border-b border-outline pb-4">
+                  <div>
+                    <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">Quarterly</h3>
+                    <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">90-day structured progression</p>
+                  </div>
+                  <span data-design-text-token="label-md" class="bg-primary text-on-primary px-3 py-1 rounded-sm font-label text-label-md uppercase shrink-0">Recommended</span>
+                </header>
+                <div class="flex items-baseline gap-2">
+                  <span data-design-text-token="display-lg" class="font-headline text-display-lg text-primary tabular-nums">₹3,999</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-on-surface-variant">/ 3 months</span>
+                </div>
+                <ul class="flex flex-col gap-3">
+                  <li class="flex items-center gap-3 text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check</span>
+                    <span data-design-text-token="body-md">Everything in Monthly</span>
+                  </li>
+                  <li class="flex items-center gap-3 text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check</span>
+                    <span data-design-text-token="body-md">Fitness assessment</span>
+                  </li>
+                  <li class="flex items-center gap-3 text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check</span>
+                    <span data-design-text-token="body-md">Personalized workout guidance</span>
+                  </li>
+                </ul>
+              </div>
+              <footer>
+                <a href="#free-trial" class="w-full inline-flex items-center justify-center bg-primary text-on-primary hover:bg-primary-hover py-3.5 px-6 rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Start Quarterly</span>
+                </a>
+              </footer>
+            </article>
+
+            <!-- Annual -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-outline rounded-sm p-8 flex flex-col justify-between gap-8 h-full">
+              <div class="flex flex-col gap-6">
+                <header class="border-b border-outline pb-4">
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">Annual</h3>
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Year-round athletic commitment</p>
+                </header>
+                <div class="flex items-baseline gap-2">
+                  <span data-design-text-token="display-lg" class="font-headline text-display-lg text-on-surface tabular-nums">₹12,999</span>
+                  <span data-design-text-token="body-md" class="text-body-md text-on-surface-variant">/ 12 months</span>
+                </div>
+                <ul class="flex flex-col gap-3">
+                  <li class="flex items-center gap-3 text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check</span>
+                    <span data-design-text-token="body-md">Everything in Quarterly</span>
+                  </li>
+                  <li class="flex items-center gap-3 text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check</span>
+                    <span data-design-text-token="body-md">Periodic fitness assessments</span>
+                  </li>
+                  <li class="flex items-center gap-3 text-body-md text-on-surface">
+                    <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check</span>
+                    <span data-design-text-token="body-md">Priority trainer consultation</span>
+                  </li>
+                </ul>
+              </div>
+              <footer>
+                <a href="#free-trial" class="w-full inline-flex items-center justify-center bg-transparent border border-on-surface text-on-surface hover:border-primary hover:text-primary py-3.5 px-6 rounded-sm font-label text-label-lg uppercase tracking-wider transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg">Select Annual</span>
+                </a>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. FACILITY GALLERY -->
+      <section id="gallery" class="py-section-lg border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-page-margin-desktop flex flex-col gap-12">
+          <header class="flex items-end justify-between gap-8 border-b border-outline pb-6">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary tracking-widest">Inside The Floor</span>
+              <h2 data-design-text-token="display-lg" class="font-headline text-display-lg uppercase text-on-surface">FACILITY GALLERY</h2>
+            </div>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant max-w-md text-pretty">
+              Five purpose-built zones designed to keep your session moving without equipment bottlenecks.
+            </p>
+          </header>
+
+          <div class="grid grid-cols-12 gap-4">
+            <div class="col-span-8 relative border border-outline rounded-sm overflow-hidden h-80">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDD1aiPhmSbpauJ2IBFWPJtvsIyCU9v4AwFD5kuee1iOaJCpIhNuNedhND4atDxUdEvBBUZvsypbNPhXYLNH9uQSmhiv7Hlv_u-br4x08A3h67gTczhDJLxg9j_E-YMg-Q8wQOGJFc8it98qPJqNStJKDzOHZt_p5Si9QhhCaTBYAELp7bI4tsM13mcjliewOYIn1VwwOM4lwjrNQ3E7lYTGa7s3-rUjPULN5CvZ4XoFSTU" alt="Free weights zone with dumbbells and benches" class="w-full h-full object-cover" data-stitch-original-src="e376ce1862e77929===../../images/gallery_1.jpg">
+              <div class="absolute bottom-0 inset-x-0 bg-surface/90 border-t border-outline px-5 py-3 flex items-center justify-between">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase text-on-surface">Free Weights Bay</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary">2.5kg – 50kg Dumbbells</span>
+              </div>
+            </div>
+            <div class="col-span-4 relative border border-outline rounded-sm overflow-hidden h-80">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAugBW5ouvjXOpDuLkjWjB8s9TjG6KcN-g5H7_RKV38LOM3qJQ_aoziNYBuBu4MmQTwwnlen2ra0MuS3ml7N3mOKuPBTzv--26R_ayWOFE1nVgVh7lzWgQY1Tp3WlWvT9k5JBFRgJE5z7__8keGNPI_XC_7NPy6YGGS2ubLVLU99QcEIrVXfcjVZJvCsoyQnjN-RJVvkeo9trybItOca0ClAZIBX3AJhA6oVrSmyvJy4K-tXyM" alt="Strength equipment and power racks" class="w-full h-full object-cover" data-stitch-original-src="3aa7f18814af3c69===../../images/prog_strength.jpg">
+              <div class="absolute bottom-0 inset-x-0 bg-surface/90 border-t border-outline px-5 py-3 flex items-center justify-between">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase text-on-surface">Strength Equipment</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary">Power Racks</span>
+              </div>
+            </div>
+            <div class="col-span-4 relative border border-outline rounded-sm overflow-hidden h-72">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2FCVkzXdyJwyl5wcfAB514nBxOZltnjhedrr0WP8rxPq9RRT2Cq_kUDIysFlaKwqwruQig95DiCkwed0c3wjhu_DIARCwyKrHemUmtVcX_3la7x6v_lCPj5SgyoWTdUKXyt7_hUrVJcEb3dwLr9lgq9EKgcMxHaPcaiH6zDnNckmStEwuDiaFvDuB7MrsunV6rxbL5GO--qmLQZkNHKOIOBL3vyafB2z5UD6cWsrB09cjFkg" alt="Cardio conditioning area" class="w-full h-full object-cover" data-stitch-original-src="795a886769b0db5e===../../images/prog_cardio.jpg">
+              <div class="absolute bottom-0 inset-x-0 bg-surface/90 border-t border-outline px-5 py-3 flex items-center justify-between">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase text-on-surface">Cardio Area</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary">Rowers &amp; Bikes</span>
+              </div>
+            </div>
+            <div class="col-span-4 relative border border-outline rounded-sm overflow-hidden h-72">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCrwLW7J5OfjB_yA8NrBcdDA6DU9O8DVDyeChNbDgBt1f8Syd8V0TgrB6fqn_DBZWiinWr91N3YTHDDWjt9vH6CNTYJ6Tdgjv1bN-MbKuKbsm06TIlsaGRtZdBaGtx1MSnot8x7qqjR74-hswniGh8UTCE_Ghf816U4b5xH2H3mTzGux7pWjX9rZZFSaD9l0fkfNxXgdQJY0jZMP3vw912tbRmDnhIqduoHxaUSiksw51K6" alt="Functional training turf zone" class="w-full h-full object-cover" data-stitch-original-src="ddcfebe00dd82495===../../images/gallery_2.jpg">
+              <div class="absolute bottom-0 inset-x-0 bg-surface/90 border-t border-outline px-5 py-3 flex items-center justify-between">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase text-on-surface">Functional Training Zone</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary">Sprint Turf</span>
+              </div>
+            </div>
+            <div class="col-span-4 relative border border-outline rounded-sm overflow-hidden h-72">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAN9j5v6UzWFX1G6YUXMZNufIqB4Vd4-NzAbuBAAXqo2YAIYJMrZMDf5khi4zxFrRmI7O88GunosyI6Lfjt9GgYYeGPXq7pm75nBRSXfNWl4PHfoHzepuuT2852O20nXaAMhvnxtsD7gGQojVXjTfSgfbjaFSGF8Zz0ei3947zmOhFf1AGmJ-_f7-0OrCxc5yhuLfO55k5EGCUAYl5tCJ95aiBEcj5Lab79FYZ6byX2KQF_mA" alt="Industrial gym interiors" class="w-full h-full object-cover" data-stitch-original-src="e4e33e19c27fdaf7===../../images/why_feature.jpg">
+              <div class="absolute bottom-0 inset-x-0 bg-surface/90 border-t border-outline px-5 py-3 flex items-center justify-between">
+                <span data-design-text-token="headline-sm" class="font-headline text-headline-sm uppercase text-on-surface">Gym Interiors</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary">5,000+ Sq. Ft.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. CLASS SCHEDULE -->
+      <section id="schedule" class="py-section-lg bg-surface-container-low border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-page-margin-desktop flex flex-col gap-10">
+          <header class="flex items-end justify-between gap-8 border-b border-outline pb-6">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary tracking-widest">Weekly Timetable • Sample Schedule</span>
+              <h2 data-design-text-token="display-lg" class="font-headline text-display-lg uppercase text-on-surface">CLASS SCHEDULE</h2>
+            </div>
+            <div role="tablist" aria-label="Schedule days" class="flex flex-wrap gap-2">
+              <button type="button" role="tab" aria-selected="true" data-schedule-tab="mon-wed" class="schedule-tab px-4 py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-md uppercase tracking-wider transition-colors duration-state-change">Mon / Wed / Fri</button>
+              <button type="button" role="tab" aria-selected="false" data-schedule-tab="tue-thu" class="schedule-tab px-4 py-2.5 rounded-sm bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-md uppercase tracking-wider transition-colors duration-state-change">Tue / Thu / Sat</button>
+              <button type="button" role="tab" aria-selected="false" data-schedule-tab="sun" class="schedule-tab px-4 py-2.5 rounded-sm bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-md uppercase tracking-wider transition-colors duration-state-change">Sunday</button>
+            </div>
+          </header>
+
+          <div id="panel-mon-wed" role="tabpanel" class="schedule-panel bg-surface-container border border-outline rounded-sm overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface-container-high">
+                  <th data-design-text-token="label-md" class="py-4 px-6 font-label text-label-md uppercase text-on-surface-variant">Time</th>
+                  <th data-design-text-token="label-md" class="py-4 px-6 font-label text-label-md uppercase text-on-surface-variant">Class</th>
+                  <th data-design-text-token="label-md" class="py-4 px-6 font-label text-label-md uppercase text-on-surface-variant">Zone</th>
+                  <th data-design-text-token="label-md" class="py-4 px-6 font-label text-label-md uppercase text-on-surface-variant">Trainer</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr class="hover:bg-surface-container-high transition-colors">
+                  <td data-design-text-token="body-md" class="py-4 px-6 text-body-md text-primary font-medium tabular-nums">6:30 AM – 7:30 AM</td>
+                  <td data-design-text-token="title-lg" class="py-4 px-6 text-title-lg font-semibold text-on-surface">Barbell Foundations</td>
+                  <td data-design-text-token="body-md" class="py-4 px-6 text-body-md text-on-surface-variant">Strength Bay</td>
+                  <td data-design-text-token="body-md" class="py-4 px-6 text-body-md text-on-surface">Vikram Negi</td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors">
+                  <td data-design-text-token="body-md" class="py-4 px-6 text-body-md text-primary font-medium tabular-nums">8:00 AM – 8:45 AM</td>
+                  <td data-design-text-token="title-lg" class="py-4 px-6 text-title-lg font-semibold text-on-surface">Metabolic HIIT</td>
+                  <td data-design-text-token="body-md" class="py-4 px-6 text-body-md text-on-surface-variant">Turf Zone</td>
+                  <td data-design-text-token="body-md" class="py-4 px-6 text-body-md text-on-surface">Ananya Rawat</td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors">
+                  <td data-design-text-token="body-md" class="py-4 px-6 text-body-md text-primary font-medium tabular-nums">6:00 PM – 7:00 PM</td>
+                  <td data-design-text-token="title-lg" class="py-4 px-6 text-title-lg font-semibold text-on-surface">Functional Conditioning</td>
+                  <td data-design-text-token="body-md" class="py-4 px-6 text-body-md text-on-surface-variant">Turf Zone</td>
+                  <td data-design-text-token="body-md" class="py-4 px-6 text-body-md text-on-surface">Ananya Rawat</td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors">
+                  <td data-design-text-token="body-md" class="py-4 px-6 text-body-md text-primary font-medium tabular-nums">7:30 PM – 8:30 PM</td>
+                  <td data-design-text-token="title-lg" class="py-4 px-6 text-title-lg font-semibold text-on-surface">Evening Hypertrophy</td>
+                  <td data-design-text-token="body-md" class="py-4 px-6 text-body-md text-on-surface-variant">Strength Bay</td>
+                  <td data-design-text-token="body-md" class="py-4 px-6 text-body-md text-on-surface">Vikram Negi</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="panel-tue-thu" role="tabpanel" hidden class="schedule-panel bg-surface-container border border-outline rounded-sm overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface-container-high">
+                  <th class="py-4 px-6 font-label text-label-md uppercase text-on-surface-variant">Time</th>
+                  <th class="py-4 px-6 font-label text-label-md uppercase text-on-surface-variant">Class</th>
+                  <th class="py-4 px-6 font-label text-label-md uppercase text-on-surface-variant">Zone</th>
+                  <th class="py-4 px-6 font-label text-label-md uppercase text-on-surface-variant">Trainer</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr class="hover:bg-surface-container-high transition-colors">
+                  <td class="py-4 px-6 text-body-md text-primary font-medium tabular-nums">6:30 AM – 7:30 AM</td>
+                  <td class="py-4 px-6 text-title-lg font-semibold text-on-surface">Engine &amp; Endurance</td>
+                  <td class="py-4 px-6 text-body-md text-on-surface-variant">Cardio Bay</td>
+                  <td class="py-4 px-6 text-body-md text-on-surface">Kabir Bist</td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors">
+                  <td class="py-4 px-6 text-body-md text-primary font-medium tabular-nums">5:30 PM – 6:30 PM</td>
+                  <td class="py-4 px-6 text-title-lg font-semibold text-on-surface">Kettlebell &amp; Core</td>
+                  <td class="py-4 px-6 text-body-md text-on-surface-variant">Turf Zone</td>
+                  <td class="py-4 px-6 text-body-md text-on-surface">Ananya Rawat</td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors">
+                  <td class="py-4 px-6 text-body-md text-primary font-medium tabular-nums">7:00 PM – 8:00 PM</td>
+                  <td class="py-4 px-6 text-title-lg font-semibold text-on-surface">Mobility &amp; Recovery Flow</td>
+                  <td class="py-4 px-6 text-body-md text-on-surface-variant">Mobility Studio</td>
+                  <td class="py-4 px-6 text-body-md text-on-surface">Kabir Bist</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="panel-sun" role="tabpanel" hidden class="schedule-panel bg-surface-container border border-outline rounded-sm overflow-hidden">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface-container-high">
+                  <th class="py-4 px-6 font-label text-label-md uppercase text-on-surface-variant">Time</th>
+                  <th class="py-4 px-6 font-label text-label-md uppercase text-on-surface-variant">Class</th>
+                  <th class="py-4 px-6 font-label text-label-md uppercase text-on-surface-variant">Zone</th>
+                  <th class="py-4 px-6 font-label text-label-md uppercase text-on-surface-variant">Trainer</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline">
+                <tr class="hover:bg-surface-container-high transition-colors">
+                  <td class="py-4 px-6 text-body-md text-primary font-medium tabular-nums">8:00 AM – 9:00 AM</td>
+                  <td class="py-4 px-6 text-title-lg font-semibold text-on-surface">Sunday Yoga &amp; Joint Reset</td>
+                  <td class="py-4 px-6 text-body-md text-on-surface-variant">Mobility Studio</td>
+                  <td class="py-4 px-6 text-body-md text-on-surface">Kabir Bist</td>
+                </tr>
+                <tr class="hover:bg-surface-container-high transition-colors">
+                  <td class="py-4 px-6 text-body-md text-primary font-medium tabular-nums">9:30 AM – 10:30 AM</td>
+                  <td class="py-4 px-6 text-title-lg font-semibold text-on-surface">Open Lifting Session</td>
+                  <td class="py-4 px-6 text-body-md text-on-surface-variant">Full Floor</td>
+                  <td class="py-4 px-6 text-body-md text-on-surface">Vikram Negi</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. FREE TRIAL SECTION -->
+      <section id="free-trial" class="py-section-lg border-b border-outline industrial-grid-bg">
+        <div class="max-w-[1280px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-12 items-start">
+          <div class="col-span-5 flex flex-col gap-6">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary tracking-widest">Experience The Floor</span>
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg uppercase text-on-surface">BOOK YOUR FREE TRIAL</h2>
+            <p data-design-text-token="body-lg" class="text-body-lg text-on-surface-variant text-pretty">
+              Step onto the floor for a complimentary guided session. Test our racks, meet a coach, and see how IRON DISTRICT trains before you commit.
+            </p>
+            <div class="border-t border-outline pt-6 flex flex-col gap-3">
+              <div class="flex items-center gap-3 text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+                <span>Full 1-day access to all 5 training zones</span>
+              </div>
+              <div class="flex items-center gap-3 text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+                <span>15-minute movement &amp; goal orientation</span>
+              </div>
+              <div class="flex items-center gap-3 text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">check_circle</span>
+                <span>Zero pressure sales pitch</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-7 bg-surface-container border border-outline rounded-sm p-8">
+            <div class="flex items-center justify-between gap-4 border-b border-outline pb-4 mb-6">
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface-variant">Interactive Form States</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="setTrialState(&#39;default&#39;)" class="trial-state-btn px-3 py-1 rounded-sm bg-primary text-on-primary font-label text-label-sm uppercase">Default</button>
+                <button type="button" onclick="setTrialState(&#39;error&#39;)" class="trial-state-btn px-3 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant font-label text-label-sm uppercase">Error</button>
+                <button type="button" onclick="setTrialState(&#39;success&#39;)" class="trial-state-btn px-3 py-1 rounded-sm bg-surface-container-high border border-outline text-on-surface-variant font-label text-label-sm uppercase">Confirmed</button>
+              </div>
+            </div>
+
+            <form id="trial-form" class="grid grid-cols-2 gap-5" novalidate>
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">Full name</span>
+                <input id="trial-name" type="text" placeholder="e.g. Aarav Rawat" class="w-full bg-surface-container-low border border-outline text-on-surface placeholder:text-on-surface-variant px-4 py-3 rounded-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <span id="trial-name-error" class="hidden text-body-md text-error">Please enter your full name.</span>
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">Phone number</span>
+                <input id="trial-phone" type="tel" inputmode="numeric" placeholder="+91 98765 43210" class="w-full bg-surface-container-low border border-outline text-on-surface placeholder:text-on-surface-variant px-4 py-3 rounded-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                <span id="trial-phone-error" class="hidden text-body-md text-error">Enter a valid 10-digit mobile number.</span>
+              </label>
+
+              <label class="col-span-2 flex flex-col gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">Fitness goal</span>
+                <select id="trial-goal" class="w-full bg-surface-container-low border border-outline text-on-surface px-4 py-3 rounded-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <option value="strength">Strength &amp; Muscle Building</option>
+                  <option value="fat-loss">Fat Loss &amp; Conditioning</option>
+                  <option value="functional">Functional Fitness &amp; Athletic Prep</option>
+                  <option value="mobility">Mobility &amp; Beginner Foundations</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">Preferred visit date</span>
+                <input id="trial-date" type="date" value="2026-12-08" class="w-full bg-surface-container-low border border-outline text-on-surface px-4 py-3 rounded-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </label>
+
+              <label class="flex flex-col gap-2">
+                <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-on-surface">Preferred time</span>
+                <select id="trial-time" class="w-full bg-surface-container-low border border-outline text-on-surface px-4 py-3 rounded-sm text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+                  <option>Morning (6:00 AM – 10:00 AM)</option>
+                  <option>Midday (11:00 AM – 3:00 PM)</option>
+                  <option>Evening (5:00 PM – 9:00 PM)</option>
+                </select>
+              </label>
+
+              <div class="col-span-2 pt-2">
+                <button type="submit" data-component-id="button-primary-lg" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 bg-primary text-on-primary hover:bg-primary-hover px-6 py-4 rounded-sm font-label uppercase tracking-wider transition-colors duration-state-change">
+                  <span data-design-text-token="label-lg" class="text-label-lg">Book My Free Trial</span>
+                </button>
+              </div>
+            </form>
+
+            <div id="trial-success-box" class="hidden flex-col gap-4 py-6">
+              <div class="inline-flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">verified</span>
+                <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase">Trial Pass Reserved</span>
+              </div>
+              <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">
+                Your complimentary trial pass is logged. Show this confirmation at the IRON DISTRICT front desk on Rajpur Road, Dehradun.
+              </p>
+              <button type="button" onclick="setTrialState(&#39;default&#39;)" class="self-start px-5 py-2.5 border border-outline text-on-surface hover:border-primary hover:text-primary rounded-sm font-label text-label-md uppercase">Book Another Pass</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. FAQ -->
+      <section id="faq" class="py-section-lg bg-surface-container-low border-b border-outline">
+        <div class="max-w-[1280px] mx-auto px-page-margin-desktop grid grid-cols-12 gap-12">
+          <div class="col-span-4 flex flex-col gap-3">
+            <span data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary tracking-widest">Answers</span>
+            <h2 data-design-text-token="display-lg" class="font-headline text-display-lg uppercase text-on-surface">FREQUENTLY ASKED QUESTIONS</h2>
+            <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+              Everything you need to know before your first lift at IRON DISTRICT.
+            </p>
+          </div>
+
+          <div class="col-span-8">
+            <div data-component-id="accordion-group" data-component-type="accordion" data-component-variant="group" class="divide-y divide-outline border-y border-outline">
+              <details class="group py-5" open>
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-on-surface hover:text-primary transition-colors">
+                  <span data-design-text-token="title-lg" class="text-title-lg font-semibold">What is included in every membership?</span>
+                  <span class="material-symbols-outlined text-primary transition-transform duration-surface-enter group-open:rotate-45" aria-hidden="true">add</span>
+                </summary>
+                <div class="pt-3 pr-8">
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">All plans include unlimited access to our strength floor, free weights, cardio machines, turf zone, changing rooms, and foundational floor guidance.</p>
+                </div>
+              </details>
+
+              <details class="group py-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-on-surface hover:text-primary transition-colors">
+                  <span data-design-text-token="title-lg" class="text-title-lg font-semibold">What are your opening hours?</span>
+                  <span class="material-symbols-outlined text-primary transition-transform duration-surface-enter group-open:rotate-45" aria-hidden="true">add</span>
+                </summary>
+                <div class="pt-3 pr-8">
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">We are open 7 days a week from 6:00 AM to 10:00 PM, including Sundays.</p>
+                </div>
+              </details>
+
+              <details class="group py-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-on-surface hover:text-primary transition-colors">
+                  <span data-design-text-token="title-lg" class="text-title-lg font-semibold">Do you offer personal training?</span>
+                  <span class="material-symbols-outlined text-primary transition-transform duration-surface-enter group-open:rotate-45" aria-hidden="true">add</span>
+                </summary>
+                <div class="pt-3 pr-8">
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Yes. Dedicated 1-on-1 personal training packages are available as an add-on with any of our certified coaches.</p>
+                </div>
+              </details>
+
+              <details class="group py-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-on-surface hover:text-primary transition-colors">
+                  <span data-design-text-token="title-lg" class="text-title-lg font-semibold">Is IRON DISTRICT suitable for beginners?</span>
+                  <span class="material-symbols-outlined text-primary transition-transform duration-surface-enter group-open:rotate-45" aria-hidden="true">add</span>
+                </summary>
+                <div class="pt-3 pr-8">
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Absolutely. Every new member receives an onboarding walkthrough covering machine setup, safe lifting form, and a starter routine.</p>
+                </div>
+              </details>
+
+              <details class="group py-5">
+                <summary class="flex items-center justify-between gap-4 cursor-pointer list-none text-on-surface hover:text-primary transition-colors">
+                  <span data-design-text-token="title-lg" class="text-title-lg font-semibold">How does the free trial work?</span>
+                  <span class="material-symbols-outlined text-primary transition-transform duration-surface-enter group-open:rotate-45" aria-hidden="true">add</span>
+                </summary>
+                <div class="pt-3 pr-8">
+                  <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Reserve your preferred date and time above. Arrive 10 minutes early with clean training shoes and experience a full workout on us.</p>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 12. CONTACT AND FOOTER -->
+    <footer id="contact" class="bg-surface border-t border-outline">
+      <div class="max-w-[1280px] mx-auto px-page-margin-desktop py-section-md grid grid-cols-12 gap-10 border-b border-outline">
+        <div class="col-span-4 flex flex-col gap-5">
+          <div class="flex items-center gap-3">
+            <div class="w-2 h-7 bg-primary" aria-hidden="true"></div>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md uppercase text-on-surface">IRON DISTRICT</span>
+          </div>
+          <p data-design-text-token="body-md" class="text-body-md text-on-surface-variant text-pretty">
+            Built Different. A dark industrial strength and conditioning facility in Dehradun, Uttarakhand.
+          </p>
+          <div class="flex flex-col gap-2 text-body-md text-on-surface">
+            <p><span class="text-on-surface-variant">Hours:</span> Mon–Sun, 6:00 AM – 10:00 PM</p>
+            <p><span class="text-on-surface-variant">Address:</span> Plot 42, Rajpur Road, Jakhan, Dehradun, Uttarakhand 248001 (Placeholder)</p>
+            <p><span class="text-on-surface-variant">Phone:</span> +91 98765 00123</p>
+            <p><span class="text-on-surface-variant">Email:</span> hello@irondistrict.in</p>
+          </div>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#free-trial" class="inline-flex items-center gap-2 bg-primary text-on-primary hover:bg-primary-hover px-5 py-2.5 rounded-sm font-label text-label-md uppercase tracking-wider transition-colors">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+              <span>WhatsApp Enquiry</span>
+            </a>
+            <a href="#contact" aria-label="Instagram" class="inline-flex items-center justify-center w-10 h-10 bg-surface-container border border-outline hover:border-primary text-on-surface hover:text-primary rounded-sm transition-colors">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">photo_camera</span>
+            </a>
+            <a href="#contact" aria-label="YouTube" class="inline-flex items-center justify-center w-10 h-10 bg-surface-container border border-outline hover:border-primary text-on-surface hover:text-primary rounded-sm transition-colors">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">play_circle</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-4">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary tracking-widest">Navigation</h3>
+          <nav aria-label="Footer Navigation" class="flex flex-col gap-2.5">
+            <a href="#home" class="text-body-md text-on-surface-variant hover:text-on-surface">Home</a>
+            <a href="#why-iron-district" class="text-body-md text-on-surface-variant hover:text-on-surface">About</a>
+            <a href="#programs" class="text-body-md text-on-surface-variant hover:text-on-surface">Programs</a>
+            <a href="#trainers" class="text-body-md text-on-surface-variant hover:text-on-surface">Trainers</a>
+            <a href="#membership" class="text-body-md text-on-surface-variant hover:text-on-surface">Membership</a>
+            <a href="#free-trial" class="text-body-md text-on-surface-variant hover:text-on-surface">Book Free Trial</a>
+          </nav>
+        </div>
+
+        <div class="col-span-5 flex flex-col gap-3">
+          <h3 data-design-text-token="label-md" class="font-label text-label-md uppercase text-primary tracking-widest">Location Map (Placeholder)</h3>
+          <div class="h-56 bg-surface-container border border-outline rounded-sm relative overflow-hidden flex items-center justify-center industrial-grid-bg">
+            <div class="flex flex-col items-center gap-2 text-center px-6">
+              <span class="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">location_on</span>
+              <span data-design-text-token="title-lg" class="text-title-lg font-semibold text-on-surface">IRON DISTRICT — Dehradun</span>
+              <span data-design-text-token="body-md" class="text-body-md text-on-surface-variant">Rajpur Road, Jakhan • Google Maps Embed Placeholder</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="max-w-[1280px] mx-auto px-page-margin-desktop py-6 flex items-center justify-between gap-4">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">© 2026 IRON DISTRICT, Dehradun. All rights reserved.</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Portfolio Concept Demonstration • Fictional Brand &amp; Sample Specifications</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // Schedule Tabs
+    const tabs = document.querySelectorAll('.schedule-tab');
+    const panels = document.querySelectorAll('.schedule-panel');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-schedule-tab');
+        tabs.forEach(t => {
+          t.setAttribute('aria-selected', 'false');
+          t.className = 'schedule-tab px-4 py-2.5 rounded-sm bg-surface-container border border-outline text-on-surface-variant hover:text-on-surface font-label text-label-md uppercase tracking-wider transition-colors duration-state-change';
+        });
+        tab.setAttribute('aria-selected', 'true');
+        tab.className = 'schedule-tab px-4 py-2.5 rounded-sm bg-primary text-on-primary font-label text-label-md uppercase tracking-wider transition-colors duration-state-change';
+        panels.forEach(p => {
+          p.hidden = p.id !== 'panel-' + target;
+        });
+      });
+    });
+
+    // Free Trial Interactive States
+    const trialForm = document.getElementById('trial-form');
+    const trialSuccess = document.getElementById('trial-success-box');
+    const nameInput = document.getElementById('trial-name');
+    const phoneInput = document.getElementById('trial-phone');
+    const nameErr = document.getElementById('trial-name-error');
+    const phoneErr = document.getElementById('trial-phone-error');
+
+    function setTrialState(state) {
+      if (state === 'default') {
+        trialForm.classList.remove('hidden');
+        trialSuccess.classList.add('hidden');
+        trialSuccess.classList.remove('flex');
+        nameErr.classList.add('hidden');
+        phoneErr.classList.add('hidden');
+        nameInput.classList.remove('border-error');
+        phoneInput.classList.remove('border-error');
+      } else if (state === 'error') {
+        trialForm.classList.remove('hidden');
+        trialSuccess.classList.add('hidden');
+        trialSuccess.classList.remove('flex');
+        nameErr.classList.remove('hidden');
+        phoneErr.classList.remove('hidden');
+        nameInput.classList.add('border-error');
+        phoneInput.classList.add('border-error');
+      } else if (state === 'success') {
+        trialForm.classList.add('hidden');
+        trialSuccess.classList.remove('hidden');
+        trialSuccess.classList.add('flex');
+      }
+    }
+
+    trialForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const validName = nameInput.value.trim().length > 1;
+      const validPhone = phoneInput.value.trim().length >= 10;
+      if (!validName || !validPhone) {
+        setTrialState('error');
+      } else {
+        setTrialState('success');
+      }
+    });
+  </script>
+
+
+</body></html>
