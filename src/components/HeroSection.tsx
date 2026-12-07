@@ -1,43 +1,36 @@
+import { memo } from 'react';
 import { businessConfig } from '../config/business';
 import { ResilientImage } from './ResilientImage';
 
-export function HeroSection() {
+export const HeroSection = memo(function HeroSection() {
   return (
     <section
       id="home"
       className="relative border-b border-[#2C2C2C] overflow-hidden bg-[#0A0A0A]"
     >
-      {/* Mobile stacked hero visual */}
-      <div className="md:hidden relative h-72 w-full overflow-hidden border-b border-[#2C2C2C]">
+      {/* Single responsive LCP Hero image: stacked media frame on mobile, full-bleed backdrop on desktop */}
+      <div className="relative h-72 w-full overflow-hidden border-b border-[#2C2C2C] md:border-b-0 md:absolute md:inset-0 md:h-full">
         <ResilientImage
-          src={businessConfig.heroImage}
+          asset={businessConfig.heroImage}
           alt="IRON DISTRICT industrial strength training floor in Dehradun"
+          sizes="100vw"
           fallbackTitle="IRON DISTRICT FLOOR"
+          priority
           className="w-full h-full object-cover object-center"
         />
         <div
-          className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/35 to-transparent"
+          className="md:hidden absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/35 to-transparent"
           aria-hidden="true"
         />
-        <div className="absolute bottom-4 left-5">
+        <div
+          className="hidden md:block absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/85 to-[#0A0A0A]/25"
+          aria-hidden="true"
+        />
+        <div className="md:hidden absolute bottom-4 left-5">
           <span className="text-xs font-semibold uppercase tracking-[1px] text-[#C7F542]">
             {businessConfig.city} · {businessConfig.tagline}
           </span>
         </div>
-      </div>
-
-      {/* Desktop background visual with measured scrim */}
-      <div className="hidden md:block absolute inset-0">
-        <ResilientImage
-          src={businessConfig.heroImage}
-          alt="IRON DISTRICT industrial strength training floor in Dehradun"
-          fallbackTitle="IRON DISTRICT"
-          className="w-full h-full object-cover object-center"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/85 to-[#0A0A0A]/25"
-          aria-hidden="true"
-        />
       </div>
 
       {/* Hero Foreground Content */}
@@ -74,4 +67,4 @@ export function HeroSection() {
       </div>
     </section>
   );
-}
+});

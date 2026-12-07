@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { trainingPrograms, type TrainingProgram } from '../data/programs';
 import { ResilientImage } from './ResilientImage';
@@ -6,11 +7,13 @@ interface ProgramsSectionProps {
   onSelectProgram: (program: TrainingProgram) => void;
 }
 
-export function ProgramsSection({ onSelectProgram }: ProgramsSectionProps) {
+export const ProgramsSection = memo(function ProgramsSection({
+  onSelectProgram,
+}: ProgramsSectionProps) {
   return (
     <section
       id="programs"
-      className="py-16 md:py-24 border-b border-[#2C2C2C] industrial-grid-bg"
+      className="cv-auto py-16 md:py-24 border-b border-[#2C2C2C] industrial-grid-bg"
     >
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex flex-col gap-10 md:gap-12">
         <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8 border-b border-[#2C2C2C] pb-6">
@@ -35,8 +38,9 @@ export function ProgramsSection({ onSelectProgram }: ProgramsSectionProps) {
             >
               <div className="h-48 md:h-56 w-full overflow-hidden border-b border-[#2C2C2C]">
                 <ResilientImage
-                  src={program.image}
+                  asset={program.image}
                   alt={program.alt}
+                  sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) 46vw, 390px"
                   fallbackTitle={program.title}
                   className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.03]"
                 />
@@ -76,4 +80,4 @@ export function ProgramsSection({ onSelectProgram }: ProgramsSectionProps) {
       </div>
     </section>
   );
-}
+});

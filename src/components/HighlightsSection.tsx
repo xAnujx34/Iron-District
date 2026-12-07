@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import { gymHighlights, type GymHighlight } from '../config/business';
 
 function formatStat(item: GymHighlight, current: number): string {
@@ -6,7 +6,7 @@ function formatStat(item: GymHighlight, current: number): string {
   return `${formatted}${item.suffix}`;
 }
 
-export function HighlightsSection() {
+export const HighlightsSection = memo(function HighlightsSection() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const [hasAnimated, setHasAnimated] = useState(false);
   const [values, setValues] = useState<Record<string, number>>(() => {
@@ -30,13 +30,15 @@ export function HighlightsSection() {
       return;
     }
 
+    let rafId = 0;
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
           setHasAnimated(true);
           observer.disconnect();
 
-          const duration = 700;
+          const duration = 650;
           const start = performance.now();
 
           const step = (now: number) => {
@@ -49,7 +51,7 @@ export function HighlightsSection() {
             });
             setValues(next);
             if (elapsed < 1) {
-              requestAnimationFrame(step);
+              rafId = requestAnimationFrame(step);
             } else {
               const finalMap: Record<string, number> = {};
               gymHighlights.forEach((h) => {
@@ -59,14 +61,17 @@ export function HighlightsSection() {
             }
           };
 
-          requestAnimationFrame(step);
+          rafId = requestAnimationFrame(step);
         }
       },
       { threshold: 0.25 }
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [hasAnimated]);
 
   return (
@@ -112,4 +117,4 @@ export function HighlightsSection() {
       </div>
     </section>
   );
-}
+});

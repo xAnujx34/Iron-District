@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import {
   MapPin,
   MessageSquare,
@@ -8,7 +9,7 @@ import {
 } from 'lucide-react';
 import { businessConfig } from '../config/business';
 
-export function Footer() {
+export const Footer = memo(function Footer() {
   const currentYear = new Date().getFullYear();
   const hasWhatsApp = businessConfig.whatsappNumber.trim().length > 0;
   const whatsappDirectUrl = hasWhatsApp
@@ -17,7 +18,7 @@ export function Footer() {
 
   return (
     <>
-      <footer id="contact" className="bg-[#0A0A0A] border-t border-[#2C2C2C]">
+      <footer id="contact" className="cv-auto bg-[#0A0A0A] border-t border-[#2C2C2C]">
         <div className="max-w-[1280px] mx-auto px-5 md:px-10 py-14 md:py-16 grid grid-cols-1 md:grid-cols-12 gap-10 border-b border-[#2C2C2C]">
           {/* Brand & Contact */}
           <div className="md:col-span-5 flex flex-col gap-5">
@@ -176,11 +177,13 @@ export function Footer() {
       <a
         href="#free-trial"
         aria-label="Go to Free Trial and WhatsApp Enquiry"
-        className="fixed bottom-4 right-4 z-30 inline-flex items-center gap-2 bg-[#C7F542] text-[#0A0A0A] hover:bg-[#DAFF74] px-3.5 py-2.5 rounded-[2px] text-xs font-semibold uppercase tracking-wider border border-[#0A0A0A] shadow-lg transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C7F542]"
+        className="fixed bottom-4 right-4 z-30 inline-flex items-center gap-2 bg-[#C7F542] text-[#0A0A0A] hover:bg-[#DAFF74] px-3.5 py-2.5 rounded-[2px] text-xs font-semibold uppercase tracking-wider border border-[#0A0A0A] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C7F542]"
       >
         <MessageSquare className="w-4 h-4" aria-hidden="true" />
         <span>WhatsApp</span>
       </a>
     </>
   );
-}
+});
+
+export default Footer;

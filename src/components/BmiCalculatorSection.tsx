@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { memo, useState, type FormEvent } from 'react';
 import { RotateCcw, Scale } from 'lucide-react';
 
 interface BmiResult {
@@ -41,7 +41,7 @@ function classifyBmi(bmi: number): BmiResult {
   };
 }
 
-export function BmiCalculatorSection() {
+export const BmiCalculatorSection = memo(function BmiCalculatorSection() {
   const [heightCm, setHeightCm] = useState('');
   const [weightKg, setWeightKg] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -81,7 +81,7 @@ export function BmiCalculatorSection() {
     <section
       id="bmi-calculator"
       aria-label="BMI Screening Utility"
-      className="py-14 md:py-16 bg-[#0A0A0A] border-b border-[#2C2C2C]"
+      className="cv-auto py-14 md:py-16 bg-[#0A0A0A] border-b border-[#2C2C2C]"
     >
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         <div className="lg:col-span-5 flex flex-col gap-3">
@@ -197,4 +197,6 @@ export function BmiCalculatorSection() {
       </div>
     </section>
   );
-}
+});
+
+export default BmiCalculatorSection;

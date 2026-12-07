@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import {
   Dumbbell,
   BadgeCheck,
@@ -42,20 +43,23 @@ const advantages = [
   },
 ];
 
-export function WhySection() {
+export const WhySection = memo(function WhySection() {
   return (
     <section
       id="why-iron-district"
-      className="py-16 md:py-24 bg-[#0F0F0F] border-b border-[#2C2C2C]"
+      className="cv-auto py-16 md:py-24 bg-[#0F0F0F] border-b border-[#2C2C2C]"
     >
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div className="lg:col-span-5 border border-[#2C2C2C] rounded-[2px] overflow-hidden bg-[#151515]">
-          <ResilientImage
-            src={businessConfig.whyFeatureImage}
-            alt="Calibrated steel barbells and plates at IRON DISTRICT"
-            fallbackTitle="Built For Serious Work"
-            className="w-full h-64 sm:h-80 lg:h-[520px] object-cover"
-          />
+          <div className="w-full h-64 sm:h-80 lg:h-[520px] overflow-hidden">
+            <ResilientImage
+              asset={businessConfig.whyFeatureImage}
+              alt="Calibrated steel barbells and plates at IRON DISTRICT"
+              sizes="(max-width: 1023px) calc(100vw - 40px), 480px"
+              fallbackTitle="Built For Serious Work"
+              className="w-full h-full object-cover"
+            />
+          </div>
           <div className="px-5 py-4 bg-[#151515] border-t border-[#2C2C2C] flex items-center justify-between">
             <span className="text-xs font-semibold uppercase tracking-[0.75px] text-[#F5F5F5]">
               Built For Serious Work
@@ -104,4 +108,6 @@ export function WhySection() {
       </div>
     </section>
   );
-}
+});
+
+export default WhySection;

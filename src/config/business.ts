@@ -1,3 +1,5 @@
+import { type ResponsiveImageAsset } from '../components/ResilientImage';
+
 export interface BusinessConfig {
   name: string;
   tagline: string;
@@ -12,8 +14,8 @@ export interface BusinessConfig {
     instagram: string;
     youtube: string;
   };
-  heroImage: string;
-  whyFeatureImage: string;
+  heroImage: ResponsiveImageAsset;
+  whyFeatureImage: ResponsiveImageAsset;
 }
 
 export const businessConfig: BusinessConfig = {
@@ -22,7 +24,7 @@ export const businessConfig: BusinessConfig = {
   city: 'Dehradun, Uttarakhand',
   address: 'Plot 42, Rajpur Road, Jakhan, Dehradun, Uttarakhand 248001 (Placeholder)',
   phone: '+91 98765 00123',
-  // Set to digits with country code (e.g. '919876500123') to enable direct WhatsApp handoff,
+  // Set to digits with country code (e.g. '917078817866') to enable direct WhatsApp handoff,
   // or leave empty ('') to use the copy-only demo confirmation mode.
   whatsappNumber: '917078817866',
   email: 'hello@irondistrict.in',
@@ -32,10 +34,18 @@ export const businessConfig: BusinessConfig = {
     instagram: 'https://instagram.com',
     youtube: 'https://youtube.com',
   },
-  heroImage:
-    'https://lh3.googleusercontent.com/aida/ALJJyrDCcrPzTIaAjRDWL4sH09eeJBI3umrkvt1zyGKR08uUP9-_7wuo2VgKntjJfi7DcgPn4GxSaQeVtWCwwfEOTPXnRZGZ6TB696iOSSSvXHuEnPHrcVn1dX7gSsg2VdIO7o3Y4mia-xFzeVQfB0j-uAtg464t7LNcpVYLo_p1QIuwlPEdKH_Qezg2aV3aipdYLcDuue1bytnGTqFR4rwEYBMl_6fYlQaB9wHtbByjBGNH0UA',
-  whyFeatureImage:
-    'https://lh3.googleusercontent.com/aida/ALJJyrAN9j5v6UzWFX1G6YUXMZNufIqB4Vd4-NzAbuBAAXqo2YAIYJMrZMDf5khi4zxFrRmI7O88GunosyI6Lfjt9GgYYeGPXq7pm75nBRSXfNWl4PHfoHzepuuT2852O20nXaAMhvnxtsD7gGQojVXjTfSgfbjaFSGF8Zz0ei3947zmOhFf1AGmJ-_f7-0OrCxc5yhuLfO55k5EGCUAYl5tCJ95aiBEcj5Lab79FYZ6byX2KQF_mA',
+  heroImage: {
+    baseName: 'hero',
+    widths: [640, 1024, 1376],
+    width: 1376,
+    height: 768,
+  },
+  whyFeatureImage: {
+    baseName: 'why-feature',
+    widths: [480, 800],
+    width: 800,
+    height: 853,
+  },
 };
 
 export interface GymHighlight {

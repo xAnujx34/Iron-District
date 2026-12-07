@@ -1,8 +1,8 @@
-import { useState } from 'react';
+import { memo, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { faqItems } from '../data/faq';
 
-export function FaqSection() {
+export const FaqSection = memo(function FaqSection() {
   const [openId, setOpenId] = useState<string | null>(faqItems[0]?.id ?? null);
 
   const toggleItem = (id: string) => {
@@ -12,7 +12,7 @@ export function FaqSection() {
   return (
     <section
       id="faq"
-      className="py-16 md:py-24 bg-[#0F0F0F] border-b border-[#2C2C2C]"
+      className="cv-auto py-16 md:py-24 bg-[#0F0F0F] border-b border-[#2C2C2C]"
     >
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
         <div className="lg:col-span-4 flex flex-col gap-3">
@@ -75,4 +75,6 @@ export function FaqSection() {
       </div>
     </section>
   );
-}
+});
+
+export default FaqSection;

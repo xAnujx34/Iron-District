@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { memo, useState, useEffect, useCallback } from 'react';
 import { Menu, X } from 'lucide-react';
 import { businessConfig } from '../config/business';
 
@@ -19,12 +19,13 @@ interface HeaderProps {
   activeSection: string;
 }
 
-export function Header({ activeSection }: HeaderProps) {
+export const Header = memo(function Header({ activeSection }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
+    if (!mobileOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && mobileOpen) {
+      if (e.key === 'Escape') {
         setMobileOpen(false);
       }
     };
@@ -32,12 +33,16 @@ export function Header({ activeSection }: HeaderProps) {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileOpen]);
 
-  const handleLinkClick = () => {
+  const handleLinkClick = useCallback(() => {
     setMobileOpen(false);
-  };
+  }, []);
+
+  const toggleMenu = useCallback(() => {
+    setMobileOpen((prev) => !prev);
+  }, []);
 
   return (
-    <header className="sticky top-0 z-40 bg-[#0A0A0A]/95 backdrop-blur-sm border-b border-[#2C2C2C]">
+    <header className="sticky top-0 z-40 bg-[#0A0A0A]/98 border-b border-[#2C2C2C]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 h-16 md:h-20 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
@@ -82,35 +87,35 @@ export function Header({ activeSection }: HeaderProps) {
 
           <button
             type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
+            onClick={toggleMenu}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             className="lg:hidden inline-flex items-center justify-center w-11 h-11 bg-[#151515] border border-[#2C2C2C] text-[#F5F5F5] hover:border-[#C7F542] rounded-[2px] transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#C7F542]"
           >
-            <span className="transition-transform duration-200">
-              {mobileOpen ? (
-                <X className="w-5 h-5" aria-hidden="true" />
-              ) : (
-                <Menu className="w-5 h-5" aria-hidden="true" />
-              )}
-            </span>
+            {mobileOpen ? (
+              <X className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
-      {/* Animated Mobile Navigation Drawer */}
+      {/* Compositor-only Animated Mobile Navigation Drawer (transform + opacity) */}
       <div
         id="mobile-nav-drawer"
-        className={`lg:hidden overflow-hidden transition-all duration-200 ease-out border-t bg-[#151515] ${
+        aria-hidden={!mobileOpen}
+        className={`lg:hidden absolute inset-x-0 top-full bg-[#151515] border-b border-[#2C2C2C] transition-[transform,opacity] duration-150 ease-out origin-top ${
           mobileOpen
-            ? 'max-h-[380px] opacity-100 border-[#2C2C2C]'
-            : 'max-h-0 opacity-0 border-transparent pointer-events-none'
+            ? 'opacity-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 -translate-y-2 pointer-events-none invisible'
         }`}
       >
         <nav aria-label="Mobile Navigation" className="px-5 py-3 flex flex-col">
           <a
             href="#home"
+            tabIndex={mobileOpen ? 0 : -1}
             onClick={handleLinkClick}
             className={`py-3 border-b border-[#1E1E1E] text-sm font-semibold uppercase tracking-wider transition-colors ${
               activeSection === 'home' ? 'text-[#C7F542]' : 'text-[#F5F5F5]'
@@ -124,6 +129,7 @@ export function Header({ activeSection }: HeaderProps) {
               <a
                 key={item.id}
                 href={`#${item.id}`}
+                tabIndex={mobileOpen ? 0 : -1}
                 onClick={handleLinkClick}
                 className={`py-3 border-b border-[#1E1E1E] text-sm font-semibold uppercase tracking-wider transition-colors ${
                   isActive ? 'text-[#C7F542]' : 'text-[#929292] hover:text-[#F5F5F5]'
@@ -135,6 +141,7 @@ export function Header({ activeSection }: HeaderProps) {
           })}
           <a
             href="#contact"
+            tabIndex={mobileOpen ? 0 : -1}
             onClick={handleLinkClick}
             className={`py-3 text-sm font-semibold uppercase tracking-wider transition-colors ${
               activeSection === 'contact' ? 'text-[#C7F542]' : 'text-[#929292] hover:text-[#F5F5F5]'
@@ -146,4 +153,4 @@ export function Header({ activeSection }: HeaderProps) {
       </div>
     </header>
   );
-}
+});

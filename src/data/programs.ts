@@ -1,3 +1,5 @@
+import { type ResponsiveImageAsset } from '../components/ResilientImage';
+
 export type FitnessGoalOption =
   | 'Weight Loss'
   | 'Muscle Building'
@@ -15,7 +17,7 @@ export interface TrainingProgram {
   zone: string;
   focusAreas: string[];
   recommendedGoal: FitnessGoalOption;
-  image: string;
+  image: ResponsiveImageAsset;
   alt: string;
 }
 
@@ -36,8 +38,12 @@ export const trainingPrograms: TrainingProgram[] = [
       'Technical cueing on compound barbell lifts',
     ],
     recommendedGoal: 'Strength Training',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrAugBW5ouvjXOpDuLkjWjB8s9TjG6KcN-g5H7_RKV38LOM3qJQ_aoziNYBuBu4MmQTwwnlen2ra0MuS3ml7N3mOKuPBTzv--26R_ayWOFE1nVgVh7lzWgQY1Tp3WlWvT9k5JBFRgJE5z7__8keGNPI_XC_7NPy6YGGS2ubLVLU99QcEIrVXfcjVZJvCsoyQnjN-RJVvkeo9trybItOca0ClAZIBX3AJhA6oVrSmyvJy4K-tXyM',
+    image: {
+      baseName: 'prog-strength',
+      widths: [400, 800],
+      width: 800,
+      height: 597,
+    },
     alt: 'Athlete lifting heavy barbell in power rack',
   },
   {
@@ -56,8 +62,12 @@ export const trainingPrograms: TrainingProgram[] = [
       'Explosive hip drive and core bracing',
     ],
     recommendedGoal: 'General Fitness',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrBmWNPyiUMbPO7gej0d3a4BAG-I15Og7yrviDn5ZNtA0YyNI74YKz5NF42xckJVdT7jQZRUWo0P4ASdc7gvPjtgIhiUqhveFjzuxU7tNSGpI_tvw0VKB2vgmjHX9oOOFXfU5Z6nJIVIi3EKW5vwfmIAMK0o9zklGkgTk7xeOkD86ZFMIocV-1klt_A0vnR1_1yPw3Ed7gm6_AOSBxqSNEZzBqZH3jvYa9AExZK_Vk8LBdtPGwkeleyIcw',
+    image: {
+      baseName: 'prog-functional',
+      widths: [400, 800],
+      width: 800,
+      height: 597,
+    },
     alt: 'Athlete pushing weighted sled on indoor turf',
   },
   {
@@ -76,8 +86,12 @@ export const trainingPrograms: TrainingProgram[] = [
       'Low-impact joint-friendly endurance progressions',
     ],
     recommendedGoal: 'Weight Loss',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrC2FCVkzXdyJwyl5wcfAB514nBxOZltnjhedrr0WP8rxPq9RRT2Cq_kUDIysFlaKwqwruQig95DiCkwed0c3wjhu_DIARCwyKrHemUmtVcX_3la7x6v_lCPj5SgyoWTdUKXyt7_hUrVJcEb3dwLr9lgq9EKgcMxHaPcaiH6zDnNckmStEwuDiaFvDuB7MrsunV6rxbL5GO--qmLQZkNHKOIOBL3vyafB2z5UD6cWsrB09cjFkg',
+    image: {
+      baseName: 'prog-cardio',
+      widths: [400, 800],
+      width: 800,
+      height: 600,
+    },
     alt: 'Conditioning bay with rowers and air bikes',
   },
   {
@@ -96,9 +110,13 @@ export const trainingPrograms: TrainingProgram[] = [
       'Direct biomechanics feedback on every working set',
     ],
     recommendedGoal: 'Muscle Building',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDflERe7IGSnvre4RtTaqxsWlvRfQS-lTbY_9Nwor3A4A7gysH0bdkKyrwmCzi2J4zhAq-w3-enHYrzferBThmrzm-PLioXMP6NummV8R_qS6JiDMfxIwuLau4mlPwKswAYo522icabnBb2Jt2jpXyM88K0_1b1bk9UV5ktUB-ZiJyZiZ9cQ9HSe50Cu95EKHL2bXvtEuxjUS31Jtroj3aeRMlgM-YgwK7B17FkNjSe7g',
-    alt: 'Coach spotting athlete during dumbbell press',
+    image: {
+      baseName: 'prog-pt',
+      widths: [400, 800],
+      width: 800,
+      height: 600,
+    },
+    alt: 'Strength coaching rack for one-on-one personal training',
   },
   {
     id: 'hiit',
@@ -116,9 +134,13 @@ export const trainingPrograms: TrainingProgram[] = [
       'Scalable load options for high intensity without sloppy form',
     ],
     recommendedGoal: 'Weight Loss',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrDGr_AxteCLN_MiZVrMJumQWRh05mUjhnbocmFIgjdcQ-MumnPwcjQblHM7Uua-JgBDbNheAANz92bWfU7B2hQEBlU3_8emOgzlfXyt8BCeL8puDRJZv6XcbYX3MmrW1o2C-PmFJaloCqVsLzy2LEdOzXt6aFOpbYNzyaaTREk_YgROATrG8RkFrdTNMQfVw9vKvV5RI7MJZ4tcbEfvvD1OZJHW2Nti23Nn_mg8ZBeqYng',
-    alt: 'Athlete performing battle rope intervals',
+    image: {
+      baseName: 'prog-hiit',
+      widths: [400, 800],
+      width: 800,
+      height: 600,
+    },
+    alt: 'Kettlebells, weighted sled, and battle ropes for HIIT intervals',
   },
   {
     id: 'yoga-mobility',
@@ -136,8 +158,12 @@ export const trainingPrograms: TrainingProgram[] = [
       'Guided nasal breathwork and nervous system recovery',
     ],
     recommendedGoal: 'Flexibility and Mobility',
-    image:
-      'https://lh3.googleusercontent.com/aida/ALJJyrCI0GLlakWjD5tEdMXZQIW1GU3jy7qo6mpfkcjwe4zIXmkjLBBFu-6ZAK14TKDnXwxcfUOtbqPm4els64Ia7-Mri2bUFEVSAZkeohGYf0qkLgvJkbW6fJaaR3i1B9hMRQqUfkCfxJj2S5S1uTOw0EHUMWfygYe-HLJdtR5nW1h5HkS52rmkIsB8vy0-tMgA0mLGzzRdOgZYaGVFLjoAbdMqw8za2l-HLhhFlbdu7o4eb15p',
-    alt: 'Athlete performing guided mobility work',
+    image: {
+      baseName: 'prog-yoga',
+      widths: [400, 800],
+      width: 800,
+      height: 600,
+    },
+    alt: 'Open industrial training floor for guided mobility work',
   },
 ];

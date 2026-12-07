@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { Check } from 'lucide-react';
 import { membershipPlans, type MembershipPlan } from '../data/memberships';
 
@@ -6,14 +7,14 @@ interface MembershipSectionProps {
   onSelectPlan: (plan: MembershipPlan) => void;
 }
 
-export function MembershipSection({
+export const MembershipSection = memo(function MembershipSection({
   selectedPlanId,
   onSelectPlan,
 }: MembershipSectionProps) {
   return (
     <section
       id="membership"
-      className="py-16 md:py-24 bg-[#0F0F0F] border-b border-[#2C2C2C]"
+      className="cv-auto py-16 md:py-24 bg-[#0F0F0F] border-b border-[#2C2C2C]"
     >
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex flex-col gap-10 md:gap-12">
         <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8 border-b border-[#2C2C2C] pb-6">
@@ -111,4 +112,6 @@ export function MembershipSection({
       </div>
     </section>
   );
-}
+});
+
+export default MembershipSection;

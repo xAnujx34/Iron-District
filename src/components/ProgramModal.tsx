@@ -30,7 +30,7 @@ export function ProgramModal({ program, onClose, onBookProgram }: ProgramModalPr
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0A0A0A]/85 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0A0A0A]/90"
       role="dialog"
       aria-modal="true"
       aria-labelledby="program-modal-title"
@@ -42,9 +42,11 @@ export function ProgramModal({ program, onClose, onBookProgram }: ProgramModalPr
       >
         <div className="relative h-56 sm:h-64 w-full border-b border-[#2C2C2C] shrink-0">
           <ResilientImage
-            src={program.image}
+            asset={program.image}
             alt={program.alt}
+            sizes="(max-width: 640px) calc(100vw - 32px), 672px"
             fallbackTitle={program.title}
+            priority
             className="w-full h-full object-cover"
           />
           <div
@@ -131,3 +133,5 @@ export function ProgramModal({ program, onClose, onBookProgram }: ProgramModalPr
     </div>
   );
 }
+
+export default ProgramModal;

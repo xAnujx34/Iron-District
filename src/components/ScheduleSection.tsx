@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { CalendarX2 } from 'lucide-react';
 import {
   classSchedule,
@@ -8,7 +8,7 @@ import {
   type ScheduleDayGroup,
 } from '../data/schedule';
 
-export function ScheduleSection() {
+export const ScheduleSection = memo(function ScheduleSection() {
   const [selectedDay, setSelectedDay] = useState<ScheduleDayGroup>('mwf');
   const [selectedType, setSelectedType] = useState<ScheduleClassType>('All');
 
@@ -28,7 +28,7 @@ export function ScheduleSection() {
   return (
     <section
       id="schedule"
-      className="py-16 md:py-24 bg-[#0F0F0F] border-b border-[#2C2C2C]"
+      className="cv-auto py-16 md:py-24 bg-[#0F0F0F] border-b border-[#2C2C2C]"
     >
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex flex-col gap-8 md:gap-10">
         <header className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#2C2C2C] pb-6">
@@ -206,4 +206,6 @@ export function ScheduleSection() {
       </div>
     </section>
   );
-}
+});
+
+export default ScheduleSection;

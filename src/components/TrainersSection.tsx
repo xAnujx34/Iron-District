@@ -1,9 +1,10 @@
+import { memo } from 'react';
 import { trainerProfiles } from '../data/trainers';
 import { ResilientImage } from './ResilientImage';
 
-export function TrainersSection() {
+export const TrainersSection = memo(function TrainersSection() {
   return (
-    <section id="trainers" className="py-16 md:py-24 border-b border-[#2C2C2C]">
+    <section id="trainers" className="cv-auto py-16 md:py-24 border-b border-[#2C2C2C]">
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 flex flex-col gap-10 md:gap-12">
         <header className="flex flex-col md:flex-row md:items-end justify-between gap-4 md:gap-8 border-b border-[#2C2C2C] pb-6">
           <div className="flex flex-col gap-2">
@@ -27,8 +28,9 @@ export function TrainersSection() {
             >
               <div className="h-72 md:h-80 w-full overflow-hidden border-b border-[#2C2C2C]">
                 <ResilientImage
-                  src={trainer.image}
+                  asset={trainer.image}
                   alt={trainer.alt}
+                  sizes="(max-width: 767px) calc(100vw - 40px), 390px"
                   fallbackTitle={trainer.name}
                   className="w-full h-full object-cover object-top"
                 />
@@ -62,4 +64,6 @@ export function TrainersSection() {
       </div>
     </section>
   );
-}
+});
+
+export default TrainersSection;

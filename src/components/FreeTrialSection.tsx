@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { memo, useEffect, useMemo, useState, type FormEvent } from 'react';
 import {
   CheckCircle2,
   Copy,
@@ -69,7 +69,7 @@ function getMembershipLabel(value: MembershipSelectionValue): string {
   return plan ? `${plan.name} — ${plan.price} ${plan.billingCycle}` : 'Free Trial Only';
 }
 
-export function FreeTrialSection({
+export const FreeTrialSection = memo(function FreeTrialSection({
   selectedPlanId,
   onClearPlan,
   preferredGoal,
@@ -198,7 +198,7 @@ export function FreeTrialSection({
   return (
     <section
       id="free-trial"
-      className="py-16 md:py-24 border-b border-[#2C2C2C] industrial-grid-bg"
+      className="cv-auto py-16 md:py-24 border-b border-[#2C2C2C] industrial-grid-bg"
     >
       <div className="max-w-[1280px] mx-auto px-5 md:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <div className="lg:col-span-5 flex flex-col gap-6">
@@ -537,4 +537,6 @@ export function FreeTrialSection({
       </div>
     </section>
   );
-}
+});
+
+export default FreeTrialSection;
